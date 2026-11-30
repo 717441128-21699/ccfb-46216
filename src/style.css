@@ -1,0 +1,241 @@
+:root {
+  --ink: #2e2417;
+  --paper: #f6efe0;
+  --paper-deep: #ece0c6;
+  --wood: #7a5230;
+  --seal: #9c3024;
+  --good: #2f6b3a;
+  --warn: #a06a16;
+  --bad: #9c3024;
+  --line: #c9b48d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 10%, #e8dcc0 0, transparent 45%),
+    radial-gradient(circle at 85% 90%, #ddcba8 0, transparent 40%),
+    #d8c6a4;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 18px 22px 26px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 6px;
+  color: var(--wood);
+}
+
+header .sub {
+  margin: 4px 0 14px;
+  color: #6b5638;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 18px;
+  align-items: start;
+}
+
+#canvas-wrap {
+  background: var(--paper);
+  border: 2px solid var(--wood);
+  border-radius: 8px;
+  box-shadow: 0 8px 26px rgba(70, 48, 20, 0.25);
+  overflow: hidden;
+}
+
+#stage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#panel-host {
+  position: relative;
+}
+
+.scene-panel {
+  background:
+    linear-gradient(rgba(255, 252, 244, 0.92), rgba(246, 236, 216, 0.94)),
+    repeating-linear-gradient(0deg, transparent 0 26px, rgba(122, 82, 48, 0.06) 26px 27px);
+  border: 2px solid var(--wood);
+  border-radius: 8px;
+  padding: 16px 18px;
+  min-height: 600px;
+  max-height: 640px;
+  overflow-y: auto;
+  box-shadow: 0 8px 26px rgba(70, 48, 20, 0.22);
+}
+
+.scene-panel h2 {
+  margin: 0 0 10px;
+  font-size: 21px;
+  color: var(--seal);
+  border-bottom: 1.5px solid var(--line);
+  padding-bottom: 8px;
+  letter-spacing: 3px;
+}
+
+.scene-panel h3 {
+  margin: 16px 0 6px;
+  font-size: 16px;
+  color: var(--wood);
+  border-left: 4px solid var(--seal);
+  padding-left: 8px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 2px;
+  border-bottom: 1px dashed var(--line);
+  font-size: 14px;
+}
+
+.row .k {
+  color: #6b5638;
+  flex-shrink: 0;
+}
+
+.row .v {
+  text-align: right;
+  font-weight: bold;
+}
+
+.ledger {
+  background: rgba(255, 250, 238, 0.7);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.ledger.small {
+  margin-top: 8px;
+}
+
+.tagrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.tag {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12.5px;
+}
+
+.tag-bad {
+  background: #f3d6d1;
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.hint {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #6b5638;
+  background: rgba(201, 180, 141, 0.25);
+  border-radius: 6px;
+  padding: 7px 9px;
+  margin: 8px 0;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1.5px solid var(--wood);
+  background: #f3e7cd;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.12s, background 0.12s;
+}
+
+.btn:hover {
+  background: #e9d8b4;
+  box-shadow: 0 3px 10px rgba(70, 48, 20, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--seal);
+  border-color: var(--seal);
+  color: #fff5e8;
+}
+
+.btn-primary:hover {
+  background: #82261c;
+}
+
+.btn-danger {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.btn-warn {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.good {
+  color: var(--good);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.bad {
+  color: var(--bad);
+}
+
+footer {
+  margin-top: 16px;
+  text-align: center;
+  color: #6b5638;
+  font-size: 12.5px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 1080px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+  .scene-panel {
+    min-height: auto;
+    max-height: none;
+  }
+}

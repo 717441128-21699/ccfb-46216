@@ -1,0 +1,22 @@
+{
+  "name": "tongzhou-granary",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "通州仓验粮官 —— 明清漕粮量斛舞弊模拟游戏",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types test/physics.test.ts"
+  },
+  "dependencies": {
+    "pixi.js": "^8.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "playwright-core": "^1.65.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}
